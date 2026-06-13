@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free 15-Minute AI Automation Audit — Karen Strickland</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #2c2c2c; }
+
+  /* NAV */
+  nav {
+    background: #1B6B8A;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  nav .logo { color: white; font-weight: 700; font-size: 16px; letter-spacing: -0.3px; }
+  nav .logo span { opacity: 0.7; font-weight: 400; font-size: 13px; margin-left: 8px; }
+  nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; }
+  nav a:hover { color: white; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1B6B8A 0%, #0f4a62 100%);
+    color: white;
+    padding: 72px 24px 80px;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .hero h1 span { color: #7ed4f0; }
+  .hero p { font-size: clamp(15px, 2.5vw, 18px); opacity: 0.9; line-height: 1.6; max-width: 560px; margin: 0 auto 32px; }
+  .cta-btn {
+    display: inline-block;
+    background: #D95F2B;
+    color: white;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+    box-shadow: 0 4px 16px rgba(217,95,43,0.4);
+  }
+  .cta-btn:hover { background: #c05226; transform: translateY(-1px); }
+  .hero .sub { font-size: 13px; opacity: 0.7; margin-top: 12px; }
+
+  /* SECTION */
+  section { padding: 60px 24px; max-width: 900px; margin: 0 auto; }
+  section.gray { background: #f5f8fa; max-width: 100%; padding: 60px 24px; }
+  section.gray .inner { max-width: 900px; margin: 0 auto; }
+
+  h2 { font-size: clamp(22px, 4vw, 32px); font-weight: 800; color: #1B6B8A; margin-bottom: 12px; }
+  .sub-head { font-size: 16px; color: #555; line-height: 1.6; margin-bottom: 40px; max-width: 600px; }
+
+  /* FOR WHO */
+  .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .who-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    border-top: 4px solid #1B6B8A;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+  .who-card .icon { font-size: 28px; margin-bottom: 10px; }
+  .who-card h3 { font-size: 15px; font-weight: 700; color: #1B6B8A; margin-bottom: 6px; }
+  .who-card p { font-size: 13px; color: #555; line-height: 1.5; }
+
+  /* WHAT YOU GET */
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; }
+  .step .num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: #1B6B8A;
+    color: white;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step .text h4 { font-size: 15px; font-weight: 700; color: #2c2c2c; margin-bottom: 4px; }
+  .step .text p { font-size: 13px; color: #555; line-height: 1.5; }
+
+  /* PAIN STRIP */
+  .pain-strip {
+    background: #1B6B8A;
+    color: white;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .pain-strip h2 { color: white; margin-bottom: 8px; }
+  .pain-strip p { opacity: 0.85; font-size: 16px; max-width: 600px; margin: 0 auto 32px; line-height: 1.6; }
+  .pain-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-width: 700px;
+    margin: 0 auto 36px;
+  }
+  .pain-tag {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; }
+  @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-img-box {
+    background: linear-gradient(135deg, #1B6B8A, #0f4a62);
+    border-radius: 12px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 48px;
+  }
+  .about-text h2 { margin-bottom: 16px; }
+  .about-text p { font-size: 15px; color: #444; line-height: 1.7; margin-bottom: 12px; }
+  .about-text .creds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .cred-tag {
+    background: #E8F4F8;
+    color: #1B6B8A;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* OFFERS PREVIEW */
+  .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .offer-card {
+    border: 1.5px solid #dce4ea;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .offer-card:hover { border-color: #1B6B8A; box-shadow: 0 4px 16px rgba(27,107,138,0.1); }
+  .offer-card.featured { border-color: #1B6B8A; border-width: 2px; }
+  .offer-card .badge2 {
+    position: absolute;
+    top: -12px; left: 20px;
+    background: #D95F2B;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 10px;
+  }
+  .offer-card .price { font-size: 28px; font-weight: 800; color: #1B6B8A; margin-bottom: 4px; }
+  .offer-card .price-sub { font-size: 12px; color: #888; margin-bottom: 14px; }
+  .offer-card h3 { font-size: 16px; font-weight: 700; color: #2c2c2c; margin-bottom: 10px; }
+  .offer-card p { font-size: 13px; color: #555; line-height: 1.6; }
+  .offer-card .note { font-size: 12px; color: #1B6B8A; font-weight: 600; margin-top: 12px; }
+
+  /* BOOKING */
+  .booking-section {
+    background: linear-gradient(135deg, #1B6B8A 0%, #0f4a62 100%);
+    padding: 64px 24px;
+    text-align: center;
+    color: white;
+  }
+  .booking-section h2 { color: white; font-size: clamp(24px, 4vw, 36px); margin-bottom: 12px; }
+  .booking-section p { opacity: 0.9; font-size: 16px; max-width: 500px; margin: 0 auto 32px; line-height: 1.6; }
+  .booking-box {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .booking-box h3 { color: #1B6B8A; font-size: 18px; margin-bottom: 20px; font-weight: 700; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: #444; margin-bottom: 4px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #dce4ea;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #2c2c2c;
+    background: #fafcfd;
+    transition: border-color 0.15s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #1B6B8A;
+  }
+  .form-group textarea { min-height: 80px; resize: vertical; }
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #D95F2B;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.15s;
+  }
+  .submit-btn:hover { background: #c05226; }
+  .form-note { font-size: 11px; color: #888; text-align: center; margin-top: 10px; }
+
+  .success-box {
+    display: none;
+    background: #EAF5EE;
+    border: 1.5px solid #1E7A4A;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    color: #1E7A4A;
+  }
+  .success-box h3 { font-size: 18px; margin-bottom: 8px; }
+  .success-box p { font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    background: #0f2d3a;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 13px;
+  }
+  footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+  footer a:hover { color: white; }
+  footer strong { color: rgba(255,255,255,0.9); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Karen Strickland <span>AI Workflow Solutions</span></div>
+  <a href="https://www.linkedin.com/in/karenstricklandfl" target="_blank">LinkedIn →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🎯 Free — No Obligation</div>
+  <h1>Stop Drowning in Busywork.<br><span>Let AI Do the Repetitive Stuff.</span></h1>
+  <p>Book a free 15-minute call. I'll find your biggest time drain and show you exactly how I'd automate it — for free.</p>
+  <a href="#book" class="cta-btn">Book My Free Audit →</a>
+  <div class="sub">Takes 15 minutes. No pitch. Just clarity on what's possible.</div>
+</div>
+
+<!-- FOR WHO -->
+<section>
+  <h2>This is for you if...</h2>
+  <p class="sub-head">You're good at what you do. You just spend too much time on things that aren't that.</p>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="icon">🏥</div>
+      <h3>Healthcare Operators</h3>
+      <p>Practice owners, physicians, office managers, and admins who are running a business while trying to run a practice.</p>
+    </div>
+    <div class="who-card">
+      <div class="icon">🕯️</div>
+      <h3>Product Founders</h3>
+      <p>Candle makers, e-commerce owners, product-based businesses doing everything by hand and running out of steam.</p>
+    </div>
+    <div class="who-card">
+      <div class="icon">🎯</div>
+      <h3>Coaches & Consultants</h3>
+      <p>Service providers who spend 20+ hours a week on content, follow-up, and admin instead of actually coaching.</p>
+    </div>
+    <div class="who-card">
+      <div class="icon">⚙️</div>
+      <h3>Agency Owners & Solopreneurs</h3>
+      <p>Anyone wearing 10 hats who knows they need systems but doesn't have time to figure out how to build them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN STRIP -->
+<div class="pain-strip">
+  <h2>Sound familiar?</h2>
+  <p>You could learn to build AI automations yourself. You just don't have the time — and honestly, that's not your job.</p>
+  <div class="pain-list">
+    <span class="pain-tag">Writing the same emails over and over</span>
+    <span class="pain-tag">Content that never gets created</span>
+    <span class="pain-tag">Following up on leads manually</span>
+    <span class="pain-tag">Onboarding new clients from scratch every time</span>
+    <span class="pain-tag">Reports that take hours to pull together</span>
+    <span class="pain-tag">No time for strategy</span>
+    <span class="pain-tag">LinkedIn sitting empty</span>
+    <span class="pain-tag">Referral outreach that never gets sent</span>
+  </div>
+  <a href="#book" class="cta-btn">Get 15 Minutes of Clarity →</a>
+</div>
+
+<!-- WHAT YOU GET -->
+<section class="gray">
+  <div class="inner">
+    <h2>What happens on the call</h2>
+    <p class="sub-head">No slides. No sales deck. Just a real conversation about what's eating your time.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div class="text">
+          <h4>You tell me what's bugging you most</h4>
+          <p>We focus on one pain point — the thing that takes the most time or causes the most friction in your business right now.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="text">
+          <h4>I show you exactly how I'd automate it</h4>
+          <p>No vague advice. A specific, plain-English explanation of what the automation would do, how it would run, and what changes for you.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div class="text">
+          <h4>You leave with clarity — not a pitch</h4>
+          <p>You'll know what's possible for your business. If it makes sense to keep going, great. If not, you still walk away with something useful.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="about-grid">
+    <div class="about-img-box">👋</div>
+    <div class="about-text">
+      <h2>Hi, I'm Karen.</h2>
+      <p>I'm the Director of Network Development at a healthcare IPA in Florida — which means I spend my days meeting with physicians and practice operators who are stretched thin and doing too much themselves.</p>
+      <p>I also used to run a candle business solo. I was making the candles, packing the orders, running the Etsy shop, doing the marketing, chasing the inventory — all of it. I was drowning.</p>
+      <p>AI automation changed that. I got time back. And then I started helping other founders do the same thing.</p>
+      <p>I'm not a tech person. I don't write code. I just figured out how to make AI do the repetitive work — and now I build those systems for other people who are too busy to figure it out themselves.</p>
+      <div class="creds">
+        <span class="cred-tag">Claude 101 Certified</span>
+        <span class="cred-tag">26 Years in Healthcare</span>
+        <span class="cred-tag">Founder</span>
+        <span class="cred-tag">No-Code AI Automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="gray">
+  <div class="inner">
+    <h2>If you want to keep going after the audit</h2>
+    <p class="sub-head">No pressure — but here's what working together looks like.</p>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="price">Free</div>
+        <div class="price-sub">15-minute call</div>
+        <h3>Automation Audit</h3>
+        <p>We find your biggest time drain and I show you exactly how to automate it. No obligation.</p>
+      </div>
+      <div class="offer-card featured">
+        <div class="badge2">Most Popular Start</div>
+        <div class="price">$1,000</div>
+        <div class="price-sub">one-time</div>
+        <h3>AI Automation Roadmap</h3>
+        <p>Deep-dive assessment of your whole business. Every automation opportunity identified. Prioritized build plan with ROI estimates.</p>
+        <div class="note">→ Credit applies toward your first month if you continue to a retainer.</div>
+      </div>
+      <div class="offer-card">
+        <div class="price">$3K–$7K</div>
+        <div class="price-sub">per month · 3-month minimum</div>
+        <h3>Monthly Automation Retainer</h3>
+        <p>I build, run, and maintain your AI workflows every month. You focus on your work. The systems run without you.</p>
+        <div class="note">Frees up 40–100+ hours/month.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<div class="booking-section" id="book">
+  <h2>Book Your Free 15-Minute Audit</h2>
+  <p>Tell me a little about your business before we talk. Takes 2 minutes — helps me come prepared so we don't waste a second of your time.</p>
+  <div class="booking-box">
+    <h3>📅 Request Your Free Call</h3>
+    <p style="color:#555; margin-bottom:28px; line-height:1.6;">Takes 2 minutes to fill out. I'll come prepared so we don't waste a second of your time. After submitting, you'll get a link straight to my calendar to book your spot.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSevKiOtw-LqMt4a8Sup5bU3kBSHu0Sz0l7EsJr8UzvQOClX5A/viewform" target="_blank" class="submit-btn" style="display:inline-block; text-decoration:none; padding:18px 40px; font-size:17px;">Request My Free Audit →</a>
+    <div class="form-note" style="margin-top:16px;">No spam, ever. Your info goes straight to me — nobody else.</div>
+  </div>
+</div>
+
+<footer>
+  <strong>Karen Strickland</strong> · AI Workflow Solutions · Legacy Foundations Holdings, LLC<br>
+  <a href="https://www.linkedin.com/in/karenstricklandfl" target="_blank">linkedin.com/in/karenstricklandfl</a> · karen.strickland19@gmail.com<br><br>
+  © 2026 Karen Strickland. All rights reserved.
+</footer>
+
+</body>
+</html>
