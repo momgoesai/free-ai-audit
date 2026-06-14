@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free 15-Minute AI Automation Audit — Karen Strickland</title>
+<title>AI Automation Audit â Karen Strickland</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #2c2c2c; }
@@ -20,395 +20,771 @@
   nav .logo span { opacity: 0.7; font-weight: 400; font-size: 13px; margin-left: 8px; }
   nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; }
   nav a:hover { color: white; }
+  nav .nav-socials { display: flex; gap: 16px; align-items: center; }
+  nav .nav-socials a { font-size: 12px; }
 
   /* HERO */
   .hero {
     background: linear-gradient(135deg, #1B6B8A 0%, #0f4a62 100%);
     color: white;
-    padding: 72px 24px 80px;
+    padding: 80px 24px 88px;
     text-align: center;
   }
   .hero .badge {
     display: inline-block;
-    background: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.12);
     border: 1px solid rgba(255,255,255,0.3);
     border-radius: 20px;
-    padding: 6px 16px;
+    padding: 6px 18px;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
-  .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .hero h1 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; line-height: 1.1; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; }
   .hero h1 span { color: #7ed4f0; }
-  .hero p { font-size: clamp(15px, 2.5vw, 18px); opacity: 0.9; line-height: 1.6; max-width: 560px; margin: 0 auto 32px; }
+  .hero .subheadline { font-size: clamp(16px, 2.5vw, 20px); opacity: 0.9; line-height: 1.6; max-width: 600px; margin: 0 auto 16px; font-weight: 400; }
+  .hero .proof-line { font-size: 14px; opacity: 0.65; margin-bottom: 36px; letter-spacing: 0.3px; }
   .cta-btn {
     display: inline-block;
     background: #D95F2B;
     color: white;
-    padding: 16px 36px;
+    padding: 18px 40px;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
     text-decoration: none;
     transition: background 0.15s, transform 0.1s;
-    box-shadow: 0 4px 16px rgba(217,95,43,0.4);
+    box-shadow: 0 4px 20px rgba(217,95,43,0.45);
+    letter-spacing: -0.2px;
   }
-  .cta-btn:hover { background: #c05226; transform: translateY(-1px); }
-  .hero .sub { font-size: 13px; opacity: 0.7; margin-top: 12px; }
+  .cta-btn:hover { background: #c05226; transform: translateY(-2px); }
+  .hero .sub { font-size: 13px; opacity: 0.6; margin-top: 14px; }
+
+  /* CREDIBILITY BAR */
+  .cred-bar {
+    background: #f5f8fa;
+    border-bottom: 1px solid #e4edf2;
+    padding: 18px 24px;
+    text-align: center;
+  }
+  .cred-bar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cred-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1B6B8A;
+  }
+  .cred-item .dot { width: 6px; height: 6px; border-radius: 50%; background: #D95F2B; }
 
   /* SECTION */
-  section { padding: 60px 24px; max-width: 900px; margin: 0 auto; }
-  section.gray { background: #f5f8fa; max-width: 100%; padding: 60px 24px; }
+  section { padding: 72px 24px; max-width: 900px; margin: 0 auto; }
+  section.gray { background: #f5f8fa; max-width: 100%; padding: 72px 24px; }
   section.gray .inner { max-width: 900px; margin: 0 auto; }
+  section.dark { background: #0f2d3a; max-width: 100%; padding: 72px 24px; color: white; }
+  section.dark .inner { max-width: 900px; margin: 0 auto; }
 
-  h2 { font-size: clamp(22px, 4vw, 32px); font-weight: 800; color: #1B6B8A; margin-bottom: 12px; }
-  .sub-head { font-size: 16px; color: #555; line-height: 1.6; margin-bottom: 40px; max-width: 600px; }
+  h2 { font-size: clamp(24px, 4vw, 36px); font-weight: 800; color: #1B6B8A; margin-bottom: 14px; line-height: 1.2; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #D95F2B; margin-bottom: 12px; }
+  .sub-head { font-size: 17px; color: #555; line-height: 1.7; margin-bottom: 44px; max-width: 620px; }
+
+  /* COST OF DOING NOTHING */
+  .cost-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .cost-card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 24px;
+    border-left: 4px solid #D95F2B;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .cost-card .stat { font-size: 36px; font-weight: 800; color: #D95F2B; margin-bottom: 4px; }
+  .cost-card h3 { font-size: 15px; font-weight: 700; color: #1B6B8A; margin-bottom: 8px; }
+  .cost-card p { font-size: 13px; color: #666; line-height: 1.6; }
 
   /* FOR WHO */
   .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .who-card {
-    background: white;
+    background: #0f3d52;
     border-radius: 10px;
-    padding: 20px;
-    border-top: 4px solid #1B6B8A;
-    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    padding: 24px;
+    border-top: 3px solid #7ed4f0;
   }
-  .who-card .icon { font-size: 28px; margin-bottom: 10px; }
-  .who-card h3 { font-size: 15px; font-weight: 700; color: #1B6B8A; margin-bottom: 6px; }
-  .who-card p { font-size: 13px; color: #555; line-height: 1.5; }
+  .who-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .who-card h3 { font-size: 15px; font-weight: 700; color: #7ed4f0; margin-bottom: 8px; }
+  .who-card p { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; }
 
-  /* WHAT YOU GET */
-  .steps { display: flex; flex-direction: column; gap: 16px; }
-  .step { display: flex; gap: 16px; align-items: flex-start; }
+  /* WHAT CHANGES */
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 600px) { .before-after { grid-template-columns: 1fr; } }
+  .before-box, .after-box {
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .before-box { background: #fff5f5; border: 1.5px solid #ffd0c8; }
+  .after-box { background: #f0f9f4; border: 1.5px solid #b8e8cc; }
+  .before-box h3 { color: #c0392b; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .after-box h3 { color: #1E7A4A; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .ba-item { display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #444; }
+  .ba-icon { flex-shrink: 0; font-size: 16px; }
+
+  /* WHAT HAPPENS */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 28px 0;
+    border-bottom: 1px solid #e8eef2;
+  }
+  .step:last-child { border-bottom: none; }
   .step .num {
     flex-shrink: 0;
-    width: 36px; height: 36px;
-    background: #1B6B8A;
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #1B6B8A, #0f4a62);
     color: white;
     border-radius: 50%;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 16px;
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(27,107,138,0.3);
   }
-  .step .text h4 { font-size: 15px; font-weight: 700; color: #2c2c2c; margin-bottom: 4px; }
-  .step .text p { font-size: 13px; color: #555; line-height: 1.5; }
-
-  /* PAIN STRIP */
-  .pain-strip {
-    background: #1B6B8A;
-    color: white;
-    padding: 48px 24px;
-    text-align: center;
-  }
-  .pain-strip h2 { color: white; margin-bottom: 8px; }
-  .pain-strip p { opacity: 0.85; font-size: 16px; max-width: 600px; margin: 0 auto 32px; line-height: 1.6; }
-  .pain-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    max-width: 700px;
-    margin: 0 auto 36px;
-  }
-  .pain-tag {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 20px;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 500;
-  }
+  .step .text h4 { font-size: 17px; font-weight: 700; color: #1B6B8A; margin-bottom: 6px; }
+  .step .text p { font-size: 14px; color: #555; line-height: 1.6; }
+  .step .time-tag { font-size: 11px; font-weight: 700; color: #D95F2B; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
 
   /* ABOUT */
-  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; }
-  @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: start; }
+  @media (max-width: 650px) { .about-grid { grid-template-columns: 1fr; } }
   .about-img-box {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(27,107,138,0.2);
+    aspect-ratio: 3/4;
     background: linear-gradient(135deg, #1B6B8A, #0f4a62);
-    border-radius: 12px;
-    aspect-ratio: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-size: 48px;
   }
-  .about-text h2 { margin-bottom: 16px; }
-  .about-text p { font-size: 15px; color: #444; line-height: 1.7; margin-bottom: 12px; }
-  .about-text .creds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .about-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .about-img-placeholder {
+    color: white;
+    font-size: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+  .about-text .section-label { margin-bottom: 8px; }
+  .about-text h2 { margin-bottom: 20px; }
+  .about-text p { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 16px; }
+  .about-text p strong { color: #1B6B8A; }
+  .cred-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
   .cred-tag {
     background: #E8F4F8;
     color: #1B6B8A;
     border-radius: 20px;
-    padding: 6px 14px;
+    padding: 7px 16px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.3px;
   }
 
-  /* OFFERS PREVIEW */
-  .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  /* OFFERS */
+  .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
   .offer-card {
     border: 1.5px solid #dce4ea;
-    border-radius: 12px;
-    padding: 24px;
+    border-radius: 14px;
+    padding: 28px;
     position: relative;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    background: white;
   }
-  .offer-card:hover { border-color: #1B6B8A; box-shadow: 0 4px 16px rgba(27,107,138,0.1); }
-  .offer-card.featured { border-color: #1B6B8A; border-width: 2px; }
+  .offer-card:hover { border-color: #1B6B8A; box-shadow: 0 6px 24px rgba(27,107,138,0.12); transform: translateY(-2px); }
+  .offer-card.featured { border-color: #1B6B8A; border-width: 2px; background: #f5fbfe; }
   .offer-card .badge2 {
     position: absolute;
-    top: -12px; left: 20px;
+    top: -13px; left: 20px;
     background: #D95F2B;
     color: white;
     font-size: 11px;
     font-weight: 700;
-    padding: 4px 12px;
+    padding: 4px 14px;
     border-radius: 10px;
+    letter-spacing: 0.5px;
   }
-  .offer-card .price { font-size: 28px; font-weight: 800; color: #1B6B8A; margin-bottom: 4px; }
-  .offer-card .price-sub { font-size: 12px; color: #888; margin-bottom: 14px; }
+  .offer-card .tier { font-size: 11px; font-weight: 700; color: #D95F2B; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+  .offer-card .price { font-size: 30px; font-weight: 800; color: #1B6B8A; margin-bottom: 2px; line-height: 1; }
+  .offer-card .price-sub { font-size: 12px; color: #999; margin-bottom: 16px; }
   .offer-card h3 { font-size: 16px; font-weight: 700; color: #2c2c2c; margin-bottom: 10px; }
-  .offer-card p { font-size: 13px; color: #555; line-height: 1.6; }
-  .offer-card .note { font-size: 12px; color: #1B6B8A; font-weight: 600; margin-top: 12px; }
+  .offer-card p { font-size: 13px; color: #555; line-height: 1.65; }
+  .offer-card .credit-note { font-size: 12px; color: #1B6B8A; font-weight: 600; margin-top: 14px; padding-top: 14px; border-top: 1px solid #dce4ea; }
+  .offer-card .buy-btn {
+    display: block;
+    margin-top: 18px;
+    padding: 13px 20px;
+    background: #D95F2B;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: -0.2px;
+  }
+  .offer-card .buy-btn:hover { background: #c05226; transform: translateY(-1px); }
 
   /* BOOKING */
   .booking-section {
     background: linear-gradient(135deg, #1B6B8A 0%, #0f4a62 100%);
-    padding: 64px 24px;
+    padding: 80px 24px;
     text-align: center;
     color: white;
   }
-  .booking-section h2 { color: white; font-size: clamp(24px, 4vw, 36px); margin-bottom: 12px; }
-  .booking-section p { opacity: 0.9; font-size: 16px; max-width: 500px; margin: 0 auto 32px; line-height: 1.6; }
+  .booking-section .section-label { color: #7ed4f0; margin-bottom: 12px; }
+  .booking-section h2 { color: white; font-size: clamp(26px, 4vw, 40px); margin-bottom: 14px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .booking-section .booking-sub { opacity: 0.85; font-size: 17px; max-width: 500px; margin: 0 auto 40px; line-height: 1.6; }
   .booking-box {
     background: white;
-    border-radius: 12px;
-    padding: 32px;
-    max-width: 480px;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 500px;
     margin: 0 auto;
     text-align: left;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.2);
   }
-  .booking-box h3 { color: #1B6B8A; font-size: 18px; margin-bottom: 20px; font-weight: 700; }
-  .form-group { margin-bottom: 14px; }
-  .form-group label { display: block; font-size: 12px; font-weight: 600; color: #444; margin-bottom: 4px; }
-  .form-group input, .form-group select, .form-group textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid #dce4ea;
-    border-radius: 7px;
-    font-size: 14px;
-    font-family: inherit;
-    color: #2c2c2c;
-    background: #fafcfd;
-    transition: border-color 0.15s;
-  }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-    outline: none;
-    border-color: #1B6B8A;
-  }
-  .form-group textarea { min-height: 80px; resize: vertical; }
+  .booking-box h3 { color: #1B6B8A; font-size: 20px; margin-bottom: 8px; font-weight: 800; }
+  .booking-box .booking-desc { color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 28px; }
+  .what-to-expect { margin-bottom: 28px; }
+  .expect-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 13px; color: #444; align-items: flex-start; line-height: 1.5; }
+  .expect-check { color: #1B6B8A; font-weight: 700; flex-shrink: 0; }
   .submit-btn {
     width: 100%;
-    padding: 14px;
+    padding: 16px;
     background: #D95F2B;
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 15px;
+    border-radius: 10px;
+    font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    margin-top: 6px;
     transition: background 0.15s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    letter-spacing: -0.2px;
   }
   .submit-btn:hover { background: #c05226; }
-  .form-note { font-size: 11px; color: #888; text-align: center; margin-top: 10px; }
+  .form-note { font-size: 12px; color: #999; text-align: center; margin-top: 12px; line-height: 1.5; }
 
-  .success-box {
-    display: none;
-    background: #EAF5EE;
-    border: 1.5px solid #1E7A4A;
-    border-radius: 10px;
-    padding: 24px;
-    text-align: center;
-    color: #1E7A4A;
+  /* URGENCY */
+  .hero .spots {
+    display: inline-block;
+    background: rgba(217,95,43,0.18);
+    border: 1px solid rgba(217,95,43,0.45);
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: #ffd4b8;
+    margin-top: 14px;
   }
-  .success-box h3 { font-size: 18px; margin-bottom: 8px; }
-  .success-box p { font-size: 14px; }
+  .hero .spots strong { color: #ffb380; }
+
+  /* NOT FOR YOU */
+  .nfy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .nfy-card {
+    background: white;
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-left: 3px solid #e0d0d0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .nfy-card .x { color: #c0392b; font-weight: 800; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .nfy-cta { margin-top: 32px; padding: 20px 28px; background: linear-gradient(135deg, #1B6B8A, #0f4a62); border-radius: 12px; color: white; font-size: 16px; font-weight: 700; }
+
+  /* DECISION GUIDE */
+  .decision-guide {
+    background: linear-gradient(135deg, #f0f9fe, #e4f2f8);
+    border: 2px solid #7ed4f0;
+    border-radius: 16px;
+    padding: 36px 32px;
+    margin-bottom: 36px;
+  }
+  .decision-guide h3 { color: #1B6B8A; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .decision-guide .dg-sub { color: #555; font-size: 15px; margin-bottom: 28px; line-height: 1.6; }
+  .decision-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .decision-path {
+    background: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    border: 1.5px solid #dce4ea;
+    text-align: center;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .decision-path:hover { border-color: #1B6B8A; box-shadow: 0 4px 14px rgba(27,107,138,0.12); }
+  .decision-path .path-label { font-size: 11px; font-weight: 700; color: #D95F2B; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+  .decision-path h4 { font-size: 15px; font-weight: 800; color: #1B6B8A; margin-bottom: 6px; }
+  .decision-path p { font-size: 12px; color: #666; line-height: 1.55; }
+
+  /* HOW IT WORKS */
+  .hiw-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; position: relative; }
+  .hiw-step { padding: 28px 20px; text-align: center; position: relative; }
+  .hiw-step::after { content: 'â'; position: absolute; right: -10px; top: 42%; font-size: 22px; color: rgba(126,212,240,0.5); font-weight: 700; }
+  .hiw-step:last-child::after { display: none; }
+  @media (max-width: 650px) { .hiw-step::after { display: none; } }
+  .hiw-num { width: 54px; height: 54px; background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.25); border-radius: 50%; font-size: 20px; font-weight: 800; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .hiw-timeline { font-size: 11px; font-weight: 700; color: #7ed4f0; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+  .hiw-step h4 { font-size: 15px; font-weight: 700; color: white; margin-bottom: 8px; line-height: 1.3; }
+  .hiw-step p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.65; }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; }
+  .faq-item { border-bottom: 1px solid #e4edf2; padding: 22px 0; }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q { font-size: 16px; font-weight: 700; color: #1B6B8A; margin-bottom: 10px; }
+  .faq-a { font-size: 14px; color: #555; line-height: 1.75; }
 
   /* FOOTER */
   footer {
-    background: #0f2d3a;
-    color: rgba(255,255,255,0.6);
+    background: #0a1e27;
+    color: rgba(255,255,255,0.5);
     text-align: center;
-    padding: 28px 24px;
+    padding: 32px 24px;
     font-size: 13px;
+    line-height: 1.8;
   }
-  footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
   footer a:hover { color: white; }
-  footer strong { color: rgba(255,255,255,0.9); }
+  footer strong { color: rgba(255,255,255,0.85); }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="logo">Karen Strickland <span>AI Workflow Solutions</span></div>
-  <a href="https://www.linkedin.com/in/karenstricklandfl" target="_blank">LinkedIn →</a>
+  <div class="nav-socials">
+    <a href="https://www.instagram.com/karenmarie.50/" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@karenmarie.50" target="_blank">TikTok</a>
+    <a href="https://www.facebook.com/Karenmstrickland" target="_blank">Facebook</a>
+    <a href="https://www.linkedin.com/in/karenstricklandfl" target="_blank">LinkedIn</a>
+  </div>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
-  <div class="badge">🎯 Free — No Obligation</div>
-  <h1>Stop Drowning in Busywork.<br><span>Let AI Do the Repetitive Stuff.</span></h1>
-  <p>Book a free 15-minute call. I'll find your biggest time drain and show you exactly how I'd automate it — for free.</p>
-  <a href="#book" class="cta-btn">Book My Free Audit →</a>
-  <div class="sub">Takes 15 minutes. No pitch. Just clarity on what's possible.</div>
+  <div class="badge">ð¯ 30-Minute Strategy Session Â· $197 Â· Applied as Credit</div>
+  <h1>Your Business Runs on Your Time.<br><span>That's the Problem.</span></h1>
+  <p class="subheadline">High-performing professionals don't have a talent problem. They have a systems problem. Let's find it â and fix it â in 30 minutes.</p>
+  <p class="proof-line">Used by founders, executives, business owners, and operators across industries</p>
+  <a href="#book" class="cta-btn">Book My Audit â $197 â</a>
+  <div class="sub">30 minutes. No pitch. Just a clear plan â and a $197 credit toward your Roadmap.</div>
+  <div class="spots">â¡ Karen takes 6 audit calls per month. Currently booking July â <strong>4 spots remaining.</strong></div>
 </div>
 
-<!-- FOR WHO -->
+<!-- CREDIBILITY BAR -->
+<div class="cred-bar">
+  <div class="cred-bar-inner">
+    <div class="cred-item"><div class="dot"></div>26 Years in Healthcare Â· AdventHealth Â· ACO</div>
+    <div class="cred-item"><div class="dot"></div>Claude AI Certified & Cowork Certified</div>
+    <div class="cred-item"><div class="dot"></div>Founder Â· Network & Affiliate Marketer</div>
+    <div class="cred-item"><div class="dot"></div>40â100 Hours/Month Freed for Clients</div>
+  </div>
+</div>
+
+<!-- COST OF DOING NOTHING -->
 <section>
-  <h2>This is for you if...</h2>
-  <p class="sub-head">You're good at what you do. You just spend too much time on things that aren't that.</p>
-  <div class="who-grid">
-    <div class="who-card">
-      <div class="icon">🏥</div>
-      <h3>Healthcare Operators</h3>
-      <p>Practice owners, physicians, office managers, and admins who are running a business while trying to run a practice.</p>
+  <div class="section-label">The Real Cost</div>
+  <h2>Every hour you spend on operations<br>is an hour you're not spending on growth.</h2>
+  <p class="sub-head">Most executives and business owners accept this as the cost of doing business. It isn't. It's a systems problem â and it's solvable.</p>
+  <div class="cost-grid">
+    <div class="cost-card">
+      <div class="stat">40+</div>
+      <h3>Hours Lost Monthly</h3>
+      <p>The average business owner spends 40+ hours per month on tasks that could be automated â without hiring a single person.</p>
     </div>
-    <div class="who-card">
-      <div class="icon">🕯️</div>
-      <h3>Product Founders</h3>
-      <p>Candle makers, e-commerce owners, product-based businesses doing everything by hand and running out of steam.</p>
+    <div class="cost-card">
+      <div class="stat">$0</div>
+      <h3>Revenue from Admin</h3>
+      <p>Writing the same emails, manually following up, rebuilding content from scratch every week â none of it moves the needle.</p>
     </div>
-    <div class="who-card">
-      <div class="icon">🎯</div>
-      <h3>Coaches & Consultants</h3>
-      <p>Service providers who spend 20+ hours a week on content, follow-up, and admin instead of actually coaching.</p>
-    </div>
-    <div class="who-card">
-      <div class="icon">⚙️</div>
-      <h3>Agency Owners & Solopreneurs</h3>
-      <p>Anyone wearing 10 hats who knows they need systems but doesn't have time to figure out how to build them.</p>
+    <div class="cost-card">
+      <div class="stat">1</div>
+      <h3>Session to Change It</h3>
+      <p>One focused 30-minute conversation identifies exactly where your time is leaking â and exactly what to do about it.</p>
     </div>
   </div>
 </section>
 
-<!-- PAIN STRIP -->
-<div class="pain-strip">
-  <h2>Sound familiar?</h2>
-  <p>You could learn to build AI automations yourself. You just don't have the time — and honestly, that's not your job.</p>
-  <div class="pain-list">
-    <span class="pain-tag">Writing the same emails over and over</span>
-    <span class="pain-tag">Content that never gets created</span>
-    <span class="pain-tag">Following up on leads manually</span>
-    <span class="pain-tag">Onboarding new clients from scratch every time</span>
-    <span class="pain-tag">Reports that take hours to pull together</span>
-    <span class="pain-tag">No time for strategy</span>
-    <span class="pain-tag">LinkedIn sitting empty</span>
-    <span class="pain-tag">Referral outreach that never gets sent</span>
+<!-- FOR WHO -->
+<section class="dark">
+  <div class="inner">
+    <div class="section-label" style="color:#7ed4f0;">Who This Is For</div>
+    <h2 style="color:white; margin-bottom:14px;">Built for operators, not observers.</h2>
+    <p class="sub-head" style="color:rgba(255,255,255,0.75); margin-bottom:40px;">If you're responsible for results â in a business, a brand, or an organization â this was built for you.</p>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="icon">ð±</div>
+        <h3>Content Creators & Influencers</h3>
+        <p>You're a one-person media company â writing, filming, editing, posting, replying to DMs, and somehow also running a business. AI handles the content machine so you can focus on what makes you worth following.</p>
+      </div>
+      <div class="who-card">
+        <div class="icon">ð¯</div>
+        <h3>Coaches & Consultants</h3>
+        <p>You sell expertise. But you're spending 60% of your week on everything except delivering it. That gap is what we close.</p>
+      </div>
+      <div class="who-card">
+        <div class="icon">âï¸</div>
+        <h3>Agency Owners & Solopreneurs</h3>
+        <p>Wearing 10 hats and running out of heads. You've hit the ceiling that every solo operator hits. The answer isn't hiring â it's systems.</p>
+      </div>
+      <div class="who-card">
+        <div class="icon">ð </div>
+        <h3>Real Estate Professionals</h3>
+        <p>Following up on leads, managing listings, staying in front of past clients, and marketing yourself â all while closing deals. AI automates the follow-up and the busywork so you can stay in front of the people who matter.</p>
+      </div>
+      <div class="who-card">
+        <div class="icon">ðï¸</div>
+        <h3>Product & E-Commerce Founders</h3>
+        <p>Running inventory, fulfillment, customer service, and marketing simultaneously â with no team. AI doesn't replace you. It handles what doesn't require you.</p>
+      </div>
+      <div class="who-card">
+        <div class="icon">ð¥</div>
+        <h3>Healthcare Professionals</h3>
+        <p>Practice administrators, operations leaders, and healthcare business owners buried in operational tasks that never end. You didn't build a career in healthcare to spend your days managing chaos â let's change that.</p>
+      </div>
+    </div>
   </div>
-  <a href="#book" class="cta-btn">Get 15 Minutes of Clarity →</a>
-</div>
+</section>
 
-<!-- WHAT YOU GET -->
+<!-- NOT FOR YOU -->
 <section class="gray">
   <div class="inner">
-    <h2>What happens on the call</h2>
-    <p class="sub-head">No slides. No sales deck. Just a real conversation about what's eating your time.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <div class="text">
-          <h4>You tell me what's bugging you most</h4>
-          <p>We focus on one pain point — the thing that takes the most time or causes the most friction in your business right now.</p>
-        </div>
+    <div class="section-label">Let's Be Honest</div>
+    <h2>This is NOT for everyone.</h2>
+    <p class="sub-head">I'd rather tell you upfront than waste both our time. If any of these sound like you, this isn't the right fit.</p>
+    <div class="nfy-grid">
+      <div class="nfy-card"><div class="x">â</div>You're looking for a magic button that runs your business with zero effort on your part</div>
+      <div class="nfy-card"><div class="x">â</div>You want results handed to you but aren't willing to implement â even with a done-for-you system</div>
+      <div class="nfy-card"><div class="x">â</div>You're not sure your business is worth investing in yet</div>
+      <div class="nfy-card"><div class="x">â</div>You want a cheap shortcut â you're not ready to treat automation as a serious business investment</div>
+      <div class="nfy-card"><div class="x">â</div>You need a full enterprise IT department â this is no-code AI built for real operators, not dev teams</div>
+      <div class="nfy-card"><div class="x">â</div>You're hoping someone else will make the decisions â I build the systems, but your business vision has to be yours</div>
+    </div>
+    <div class="nfy-cta">If none of those are you â you're exactly who this is built for. Let's go. <a href="#book" style="color:#7ed4f0; margin-left:8px;">Book your audit â</a></div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="gray">
+  <div class="inner">
+    <div class="section-label">The Transformation</div>
+    <h2>What changes when your business has real systems.</h2>
+    <p class="sub-head">This isn't about AI for the sake of AI. It's about getting your time back so you can do the work only you can do.</p>
+    <div class="before-after">
+      <div class="before-box">
+        <h3>â Before</h3>
+        <div class="ba-item"><div class="ba-icon">â¡</div>Rewriting the same emails from scratch, every time</div>
+        <div class="ba-item"><div class="ba-icon">â¡</div>Content that never gets made because there's no time</div>
+        <div class="ba-item"><div class="ba-icon">â¡</div>Following up on leads manually â or not at all</div>
+        <div class="ba-item"><div class="ba-icon">â¡</div>Onboarding every new client like it's the first time</div>
+        <div class="ba-item"><div class="ba-icon">â¡</div>No bandwidth for strategy â always in execution mode</div>
+        <div class="ba-item"><div class="ba-icon">â¡</div>Systems that live entirely in your head</div>
       </div>
-      <div class="step">
-        <div class="num">2</div>
-        <div class="text">
-          <h4>I show you exactly how I'd automate it</h4>
-          <p>No vague advice. A specific, plain-English explanation of what the automation would do, how it would run, and what changes for you.</p>
-        </div>
+      <div class="after-box">
+        <h3>â After</h3>
+        <div class="ba-item"><div class="ba-icon">â</div>Email templates and workflows that run on their own</div>
+        <div class="ba-item"><div class="ba-icon">â</div>A month of content batched and scheduled in one sitting</div>
+        <div class="ba-item"><div class="ba-icon">â</div>Follow-up sequences that run automatically</div>
+        <div class="ba-item"><div class="ba-icon">â</div>Onboarding that's consistent, professional, and fast</div>
+        <div class="ba-item"><div class="ba-icon">â</div>40â100 hours a month redirected to actual growth</div>
+        <div class="ba-item"><div class="ba-icon">â</div>A business that runs â with or without you in it</div>
       </div>
-      <div class="step">
-        <div class="num">3</div>
-        <div class="text">
-          <h4>You leave with clarity — not a pitch</h4>
-          <p>You'll know what's possible for your business. If it makes sense to keep going, great. If not, you still walk away with something useful.</p>
-        </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT HAPPENS ON THE CALL -->
+<section>
+  <div class="section-label">The Session</div>
+  <h2>30 minutes. A clear plan. No fluff.</h2>
+  <p class="sub-head">This isn't a discovery call dressed up as a consultation. Every minute is used â and you leave with something concrete.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <div class="text">
+        <div class="time-tag">Minutes 1â8</div>
+        <h4>I learn your business fast.</h4>
+        <p>We skip the small talk. I ask targeted questions about where your time goes, what breaks down, and what you've already tried. I come prepared â this isn't exploratory, it's diagnostic.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div class="text">
+        <div class="time-tag">Minutes 8â20</div>
+        <h4>I show you exactly what to automate â and how.</h4>
+        <p>No vague advice. No "you should look into AI tools." I walk you through the specific workflow I'd build for your business, what it does, how it runs, and what changes for you the moment it's live.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div class="text">
+        <div class="time-tag">Minutes 20â30</div>
+        <h4>You leave with clarity â and a credit.</h4>
+        <p>You'll know your highest-leverage automation opportunity and what it takes to implement it. The $197 you paid applies toward the full Roadmap â so this session pays for itself the moment you decide to move forward.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section>
-  <div class="about-grid">
-    <div class="about-img-box">👋</div>
-    <div class="about-text">
-      <h2>Hi, I'm Karen.</h2>
-      <p>I'm the Director of Network Development at a healthcare IPA in Florida — which means I spend my days meeting with physicians and practice operators who are stretched thin and doing too much themselves.</p>
-      <p>I also used to run a candle business solo. I was making the candles, packing the orders, running the Etsy shop, doing the marketing, chasing the inventory — all of it. I was drowning.</p>
-      <p>AI automation changed that. I got time back. And then I started helping other founders do the same thing.</p>
-      <p>I'm not a tech person. I don't write code. I just figured out how to make AI do the repetitive work — and now I build those systems for other people who are too busy to figure it out themselves.</p>
-      <div class="creds">
-        <span class="cred-tag">Claude 101 Certified</span>
-        <span class="cred-tag">26 Years in Healthcare</span>
-        <span class="cred-tag">Founder</span>
-        <span class="cred-tag">No-Code AI Automation</span>
+<section class="gray">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="about-img-box">
+        <img src="karen-photo.jpg" alt="Karen Strickland" onerror="this.style.display='none'; this.parentNode.querySelector('.about-img-placeholder').style.display='flex';">
+        <div class="about-img-placeholder" style="display:none;">ð</div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">Who You're Talking To</div>
+        <h2>Hi, I'm Karen.</h2>
+        <p>I spent <strong>26 years inside the healthcare system</strong> â 22 of them at AdventHealth in Orlando, one of the largest faith-based health systems in the country, and additional time with an ACO network in Miami. I've worked across physician relationships, network development, value-based care programs, and operational complexity at every level. I know this world from the inside â not from a case study.</p>
+        <p>Today I bring that operational background into a completely different space: <strong>AI automation for professionals and business owners</strong> who are too busy running their operations to stop and redesign them.</p>
+        <p>Outside of healthcare, I've built a business from scratch â alone. I've worked across <strong>network marketing, affiliate marketing, and e-commerce</strong>, and I know exactly what it feels like to wear every hat, do everything yourself, and wonder when it gets easier. It gets easier when you build systems.</p>
+        <p>AI automation is what changed that for me. No code. No developers. No expensive tech stack. I freed up 40+ hours a month â and now I build those same systems for professionals and business owners who are too busy running their operations to stop and redesign them.</p>
+        <div class="cred-tags">
+          <span class="cred-tag">Claude AI Certified</span>
+          <span class="cred-tag">Claude Cowork Certified</span>
+          <span class="cred-tag">26 Years Healthcare</span>
+          <span class="cred-tag">AdventHealth â 22 Years</span>
+          <span class="cred-tag">Healthcare Operations</span>
+          <span class="cred-tag">Network & Affiliate Marketing</span>
+          <span class="cred-tag">No-Code AI Automation</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- OFFERS -->
-<section class="gray">
+<section>
+  <div class="section-label">The Full Suite</div>
+  <h2>Start where you are.<br>Scale as far as you want.</h2>
+  <p class="sub-head">Every engagement is designed to move you forward â and each step builds on the last.</p>
+
+  <div class="decision-guide">
+    <h3>ð§­ Not sure where to start? Use this.</h3>
+    <p class="dg-sub">Every path leads to the same destination â more time, less chaos, a business that runs better. Pick the one that matches where you are right now.</p>
+    <div class="decision-paths">
+      <div class="decision-path">
+        <div class="path-label">Brand New to AI</div>
+        <h4>Start with $27</h4>
+        <p>55 done-for-you prompts. Use AI in your business starting today â no learning curve.</p>
+      </div>
+      <div class="decision-path">
+        <div class="path-label">Ready to Build Systems</div>
+        <h4>Start with $67</h4>
+        <p>Full automation + content machine + SOPs. A business that doesn't stop when you do.</p>
+      </div>
+      <div class="decision-path">
+        <div class="path-label">Want a Custom Plan</div>
+        <h4>Start with the $197 Audit</h4>
+        <p>30 minutes. I tell you exactly what to automate first in YOUR business â then the credit rolls forward.</p>
+      </div>
+      <div class="decision-path">
+        <div class="path-label">Ready to Delegate It All</div>
+        <h4>Start with a Retainer</h4>
+        <p>Book the $197 audit first. We map the plan â then I build and run everything for you.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="tier">Entry Point</div>
+      <div class="price">$27</div>
+      <div class="price-sub">instant download</div>
+      <h3>From Drowning to Done</h3>
+      <p>By Week 2, AI is writing your content, drafting your emails, and planning your week â while you do something else. 55 done-for-you prompts + a 2-week jumpstart plan. Most users save 3â5 hours their first week.</p>
+      <a href="https://momgoesai.gumroad.com/l/fkokff" target="_blank" class="buy-btn">Get instant access â $27 â</a>
+    </div>
+    <div class="offer-card">
+      <div class="tier">Systems Starter</div>
+      <div class="price">$67</div>
+      <div class="price-sub">instant download</div>
+      <h3>Stop Doing Everything System</h3>
+      <p>In 30 days, your business runs on systems â not on you doing everything manually, every day. 5 automation workflows, a 30-Day Content Machine, 5 SOP templates, and a step-by-step implementation plan. You stop being the bottleneck.</p>
+      <a href="https://momgoesai.gumroad.com/l/vcykq" target="_blank" class="buy-btn">Get instant access â $67 â</a>
+    </div>
+    <div class="offer-card featured">
+      <div class="badge2">Start Here</div>
+      <div class="tier">Strategy Session</div>
+      <div class="price">$197</div>
+      <div class="price-sub">30-minute session B· credit applied</div>
+      <h3>AI Automation Audit</h3>
+      <p>You leave this call knowing exactly what to automate first â no guessing, no wasted effort on the wrong thing. Most clients have their first automation identified and mapped before we hang up. The $197 applies as a credit toward your Roadmap, so this session pays for itself the moment you move forward.</p>
+      <div class="credit-note">â $197 credited toward your Roadmap</div>
+    </div>
+    <div class="offer-card">
+      <div class="tier">The Plan</div>
+      <div class="price">$2,500</div>
+      <div class="price-sub">one-time Â· credit applied</div>
+      <h3>AI Automation Roadmap</h3>
+      <p>You'll walk away with a custom blueprint built specifically for your business â every automation opportunity ranked by ROI, in the exact order to build them. Most clients uncover 8â12 opportunities they didn't know existed. You stop guessing what to build first and start building what actually moves the needle. Execute it yourself or hand it to me.</p>
+      <div class="credit-note">â $2,500 credited toward Retainer month 1</div>
+    </div>
+    <div class="offer-card">
+      <div class="tier">Ongoing Partnership</div>
+      <div class="price">$3,500</div>
+      <div class="price-sub">per month Â· ongoing</div>
+      <h3>Starter Retainer</h3>
+      <p>Every month, 2â3 more time-consuming tasks get automated out of your life. By month 3, most clients have freed up 20â40 hours/month and redirected them to revenue-generating work. You don't figure it out â I build it, test it, and hand it to you running. Your job is to show up to the work only you can do.</p>
+      <div class="credit-note">â Frees up 20â40 hours/month</div>
+    </div>
+    <div class="offer-card">
+      <div class="tier">Full Build-Out</div>
+      <div class="price">$5,500â$7,000</div>
+      <div class="price-sub">per month Â· ongoing</div>
+      <h3>Growth & Premium Retainer</h3>
+      <p>For complex operations, service businesses, and organizations running at scale. By month 6, you have a complete AI infrastructure â workflows handling what used to require a team, 40â100 hours/month freed, and systems that grow with you instead of breaking when you do. This is what it looks like when your business finally runs the way you always imagined it would.</p>
+      <div class="credit-note">â Frees up 40â100+ hours/month</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="dark">
   <div class="inner">
-    <h2>If you want to keep going after the audit</h2>
-    <p class="sub-head">No pressure — but here's what working together looks like.</p>
-    <div class="offers-grid">
-      <div class="offer-card">
-        <div class="price">Free</div>
-        <div class="price-sub">15-minute call</div>
-        <h3>Automation Audit</h3>
-        <p>We find your biggest time drain and I show you exactly how to automate it. No obligation.</p>
+    <div class="section-label" style="color:#7ed4f0;">The Journey</div>
+    <h2 style="color:white; margin-bottom:12px;">From first click to systems running.</h2>
+    <p style="color:rgba(255,255,255,0.7); font-size:16px; margin-bottom:44px; max-width:620px;">No mystery. No vague "we'll figure it out later." Here's the exact path from where you are right now to where you want to be.</p>
+    <div class="hiw-steps">
+      <div class="hiw-step">
+        <div class="hiw-num">1</div>
+        <div class="hiw-timeline">Day 1</div>
+        <h4>You take the first step</h4>
+        <p>Download a guide and start using your first prompts, or book your audit and fill out a 2-minute intake form so I come prepared.</p>
       </div>
-      <div class="offer-card featured">
-        <div class="badge2">Most Popular Start</div>
-        <div class="price">$1,000</div>
-        <div class="price-sub">one-time</div>
-        <h3>AI Automation Roadmap</h3>
-        <p>Deep-dive assessment of your whole business. Every automation opportunity identified. Prioritized build plan with ROI estimates.</p>
-        <div class="note">→ Credit applies toward your first month if you continue to a retainer.</div>
+      <div class="hiw-step">
+        <div class="hiw-num">2</div>
+        <div class="hiw-timeline">Week 1</div>
+        <h4>You see your first hours back</h4>
+        <p>First prompts running. First workflows active. Most clients save 3â5 hours in their first week â before we've even gone deep.</p>
       </div>
-      <div class="offer-card">
-        <div class="price">$3K–$7K</div>
-        <div class="price-sub">per month · 3-month minimum</div>
-        <h3>Monthly Automation Retainer</h3>
-        <p>I build, run, and maintain your AI workflows every month. You focus on your work. The systems run without you.</p>
-        <div class="note">Frees up 40–100+ hours/month.</div>
+      <div class="hiw-step">
+        <div class="hiw-num">3</div>
+        <div class="hiw-timeline">Month 1</div>
+        <h4>Your systems are live</h4>
+        <p>Roadmap delivered. Highest-ROI automations built and running. You know exactly what's working and what's coming next.</p>
       </div>
+      <div class="hiw-step">
+        <div class="hiw-num">4</div>
+        <div class="hiw-timeline">Month 3+</div>
+        <h4>Your business runs without you doing everything</h4>
+        <p>20â100 hours freed per month. Content running. Follow-ups automated. SOPs documented. You're working ON the business â not just in it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="section-label">Common Questions</div>
+  <h2>Everything you want to know before you decide.</h2>
+  <p class="sub-head">If your question isn't here, email me directly at karen.strickland19@gmail.com â I respond personally.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Do I need to know how to use AI already?</div>
+      <div class="faq-a">No. Everything I build is designed for business owners, not tech people. If you can copy and paste, you can use everything in the $27 and $67 guides. If you hire me for a retainer, I handle all of it â you just use what I hand you running.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long before I see real results?</div>
+      <div class="faq-a">Most people who implement the $27 guide save 3â5 hours in their first week. For retainer clients, the first automation is typically live within 7â10 days of the Roadmap being delivered. By month 3, most clients have freed up 20â40 hours per month consistently.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">I've tried AI before and it didn't work. How is this different?</div>
+      <div class="faq-a">Most people try AI by opening a blank chat and hoping for a good answer. That's like handing someone a hammer and hoping they build a house. What I provide â and what I build for clients â are structured, tested workflows designed for specific business problems. The tool is the same. The system around it is what makes it work.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is this only for healthcare clients?</div>
+      <div class="faq-a">Not at all. My background is healthcare, which means I understand complex, high-stakes operations deeply. But the systems I build work for coaches, consultants, e-commerce founders, agency owners, and any business owner spending too much time on tasks that don't require their expertise. If you're drowning in operations, this works for you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What's the difference between the $27 guide and the $197 audit?</div>
+      <div class="faq-a">The $27 guide is a product â 55 done-for-you prompts you implement yourself. The $197 audit is a 30-minute strategy session where I look at YOUR specific business, identify your highest-leverage automation opportunity, and map exactly what to build first. The guide is general. The audit is personal. Both are valuable â it depends on where you are right now.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do the credits work?</div>
+      <div class="faq-a">Every step applies toward the next one. Your $197 audit fee credits toward the $2,500 Roadmap â you pay $2,303. Your $2,500 Roadmap credits toward your first retainer month â you pay $1,000 to start at $3,500/month. You're never paying twice for the same value. Each step pays for part of the next.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I just want the Roadmap â no retainer?</div>
+      <div class="faq-a">Absolutely fine. The Roadmap is a standalone deliverable. Some clients get it and implement themselves. Others hand it back to me. Either works â the Roadmap is designed to be useful regardless of what comes next.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you work with clients outside Florida?</div>
+      <div class="faq-a">Yes â everything is remote. Audit calls are video or phone, and all deliverables are digital. Your time zone might affect scheduling, but location doesn't matter.</div>
     </div>
   </div>
 </section>
 
 <!-- BOOKING -->
 <div class="booking-section" id="book">
-  <h2>Book Your Free 15-Minute Audit</h2>
-  <p>Tell me a little about your business before we talk. Takes 2 minutes — helps me come prepared so we don't waste a second of your time.</p>
+  <div class="section-label">Ready to Start</div>
+  <h2>Book Your 30-Minute<br>AI Automation Audit</h2>
+  <p class="booking-sub">Tell me about your business before we meet. Two minutes of context means thirty minutes of substance â not small talk.</p>
   <div class="booking-box">
-    <h3>📅 Request Your Free Call</h3>
-    <p style="color:#555; margin-bottom:28px; line-height:1.6;">Takes 2 minutes to fill out. I'll come prepared so we don't waste a second of your time. After submitting, you'll get a link straight to my calendar to book your spot.</p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSevKiOtw-LqMt4a8Sup5bU3kBSHu0Sz0l7EsJr8UzvQOClX5A/viewform" target="_blank" class="submit-btn" style="display:inline-block; text-decoration:none; padding:18px 40px; font-size:17px;">Request My Free Audit →</a>
-    <div class="form-note" style="margin-top:16px;">No spam, ever. Your info goes straight to me — nobody else.</div>
+    <h3>ð Book Your Audit â $197</h3>
+    <p class="booking-desc">Complete this short form. I'll come prepared with a plan specific to your business. After submitting, you'll receive a link to my calendar and secure payment to confirm your spot.</p>
+    <div class="what-to-expect">
+      <div class="expect-item"><div class="expect-check">â</div>30-minute focused strategy session</div>
+      <div class="expect-item"><div class="expect-check">â</div>Your #1 automation opportunity identified</div>
+      <div class="expect-item"><div class="expect-check">â</div>Specific, actionable plan â not generic advice</div>
+      <div class="expect-item"><div class="expect-check">â</div>$197 applied as credit toward your Roadmap</div>
+    </div>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSevKiOtw-LqMt4a8Sup5bU3kBSHu0Sz0l7EsJr8UzvQOClX5A/viewform" target="_blank" class="submit-btn">Book My Audit â $197 â</a>
+    <div class="form-note">$197 applied as a credit toward your AI Automation Roadmap.<br>No spam. Your information goes directly to Karen.</div>
   </div>
 </div>
 
 <footer>
-  <strong>Karen Strickland</strong> · AI Workflow Solutions · Legacy Foundations Holdings, LLC<br>
-  <a href="https://www.linkedin.com/in/karenstricklandfl" target="_blank">linkedin.com/in/karenstricklandfl</a> · karen.strickland19@gmail.com<br><br>
-  © 2026 Karen Strickland. All rights reserved.
+  <strong>Karen Strickland</strong> Â· AI Workflow Solutions Â· Legacy Foundations Holdings, LLC<br><br>
+  <a href="https://www.instagram.com/karenmarie.50/" target="_blank">Instagram</a> &nbsp;Â·&nbsp;
+  <a href="https://www.tiktok.com/@karenmarie.50" target="_blank">TikTok</a> &nbsp;Â·&nbsp;
+  <a href="https://www.facebook.com/Karenmstrickland" target="_blank">Facebook</a> &nbsp;Â·&nbsp;
+  <a href="https://www.linkedin.com/in/karenstricklandfl" target="_blank">LinkedIn</a><br><br>
+  karen.strickland19@gmail.com<br><br>
+  Â© 2026 Karen Strickland. All rights reserved.
 </footer>
 
 </body>
